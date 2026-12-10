@@ -12,14 +12,20 @@ const PAGE = fs.readFileSync(path.join(__dirname, "index.html"));
 const TOKEN = crypto.createHmac("sha256", SECRET).update("ok:" + PASSWORD).digest("hex");
 
 const loginPage = (msg = "") => `<!DOCTYPE html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in</title>
-<style>body{font:16px -apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f5f6f8}
-form{background:#fff;padding:32px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);width:320px}
-h1{font-size:18px;margin:0 0 16px}input{width:100%;padding:10px;margin:8px 0 16px;border:1px solid #ccc;border-radius:8px;font-size:15px;box-sizing:border-box}
-button{width:100%;padding:10px;border:0;border-radius:8px;background:#0b57d0;color:#fff;font-size:15px;cursor:pointer}.e{color:#b00020;font-size:14px}</style></head>
-<body><form method="POST" action="/login"><h1>AI/LLM Testing course</h1>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · AI/LLM Testing course</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px Inter,system-ui,sans-serif;color:#fff;
+background:radial-gradient(800px 400px at 80% 0,#3b2a8a,transparent 60%),radial-gradient(600px 400px at 0 100%,#0f4c5c,transparent 60%),#0b1020}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:36px 36px}
+form{position:relative;width:min(380px,90vw);background:#ffffff0f;border:1px solid #ffffff22;border-radius:22px;padding:34px;backdrop-filter:blur(10px)}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);display:grid;place-items:center;font-weight:800;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 4px}p{color:#94a3b8;margin:0 0 22px;font-size:14px}label{font-size:13px;color:#cbd5e1}
+input{width:100%;padding:12px 14px;margin:8px 0 16px;border:1px solid #334155;border-radius:12px;background:#0b1020;color:#fff;font-size:15px}
+input:focus{outline:2px solid #8b5cf6;border-color:transparent}button{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b5cf6,#3b82f6);color:#fff;font:600 15px Inter;cursor:pointer}
+.e{color:#fda4af;font-size:14px;margin:-6px 0 12px}</style></head>
+<body><form method="POST" action="/login"><div class="logo">AI</div><h1>AI/LLM Testing &amp; Data Quality</h1><p>Expert training course · sign in to continue</p>
 <label for="p">Password</label><input id="p" type="password" name="password" autofocus required>
-${msg ? `<div class="e">${msg}</div>` : ""}<button type="submit">Open course</button></form></body></html>`;
+${msg ? `<div class="e">${msg}</div>` : ""}<button type="submit">Open course →</button></form></body></html>`;
 
 const safeEq = (a, b) => {
   const x = Buffer.from(a), y = Buffer.from(b);
